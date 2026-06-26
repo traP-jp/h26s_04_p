@@ -3,7 +3,7 @@
     <ScrollLoadingBar :class="$style.loadingBar" :show="isLoading" />
     <MessagesScroller
       ref="scrollerRef"
-      :message-ids="messageIds"
+      :message-ids="displayMessageIds"
       :is-reached-end="isReachedEnd"
       :is-reached-latest="isReachedLatest"
       :is-loading="isLoading"
@@ -90,6 +90,9 @@ const {
   onLoadFormerMessagesRequest,
   onLoadLatterMessagesRequest
 } = useChannelMessageFetcher(scrollerRef, props)
+
+// メッセージIDを逆順にして表示するためのcomputedプロパティ
+const displayMessageIds = computed(() => messageIds.value.toReversed())
 
 const { messagesMap } = useMessagesStore()
 const firstUnreadMessageId = computed(() => {
