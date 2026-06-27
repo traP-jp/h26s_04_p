@@ -1,6 +1,8 @@
 <template>
+  <div class="space-style">
   <SidebarContentContainer
     v-if="!isDetailOpen"
+    :title="`Current Viewers: ${viewerIds.length}`"
     large-padding
     clickable
     @toggle="toggle"
@@ -19,6 +21,7 @@
     :inactive-viewer-ids="inactiveViewerIds"
     @toggle="toggle"
   />
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -47,3 +50,9 @@ const { value: isDetailOpen, toggle, close } = useToggle(modelValue)
 
 onUnmounted(() => close())
 </script>
+
+<style>
+  .space-style {
+    
+  }
+</style>

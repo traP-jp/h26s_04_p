@@ -1,5 +1,5 @@
 <template>
-  <SidebarContentContainer clickable title="閲覧者" @toggle="emit('toggle')">
+  <SidebarContentContainer clickable :title="`Current Viewers: ${viewerIds.length}`" @toggle="emit('toggle')">
     <div v-for="user in viewers" :key="user.id" :class="$style.item">
       <UserIcon :user-id="user.id" :size="32" />
       <div :class="$style.userName">
