@@ -50,9 +50,3 @@ const { value: isDetailOpen, toggle, close } = useToggle(modelValue)
 
 onUnmounted(() => close())
 </script>
-
-<style>
-  .space-style {
-    
-  }
-</style>
